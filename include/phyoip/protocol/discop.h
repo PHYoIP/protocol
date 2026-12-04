@@ -53,6 +53,7 @@ struct phyoip_discopinfo
     uint16_t port;      ///< port on which the server is listening for TCP connections
     uint16_t discoport; ///< port on which the server is listening for the \ref grp_protocol_discop
     uint16_t pioffs;    ///< peer info offset in bytes
+    uint8_t bcastint;   ///< [s] interval of the periodic broadcast, zero if the server doesn't broadcast
 } ___PHYOIP_ATTR_PACKED;
 
 

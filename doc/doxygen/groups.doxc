@@ -2,6 +2,10 @@
 /**
  * @defgroup grp_protocol_phyoip PHYoIP Protocol
  * `#include <phyoip/protocol/phyoip.h>`
+ *
+ * Multi-byte fields are in network byte order (big-endian).
+ *
+ * Structs may be extended at the end in newer minor versions. The fields present are given by the protocol version.
  */
 
 /**
@@ -24,9 +28,18 @@
  * The server discovery protocol is using UDP.
  *
  * A server is not required to implement this protocol and be discoverable. If it is, it should listen on
- * \ref PHYOIP_DISCOP_DEFAULT_PORT.
+ * \ref PHYOIP_DISCOP_DEFAULT_SRVPORT.
  *
- * A server might periodically broadcast its own discovery info.
+ * A client seeks servers by sending \ref PHYOIP_DISCOP_SEEK (typically broadcast) to the server's discovery port.
+ * The server responds with \ref PHYOIP_DISCOP_INFO, unicast to the source address and port of the seek. The server's
+ * address is the source address of the info.
+ *
+ * A server might periodically broadcast its info to \ref PHYOIP_DISCOP_DEFAULT_CLIPORT, at startup and then every
+ * `bcastint` seconds.
+ *
+ * The `proto` of the peer info is the PHY the server routes.
+ *
+ * Servers ignore the data of a seek. Receivers ignore packets of unknown type.
  */
 
 // /**

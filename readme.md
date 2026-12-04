@@ -2,6 +2,8 @@
 
 Specification and C headers for the TCP and UDP application protocols.
 
+Implementation notes: [doc/implementation.md](./doc/implementation.md)
+
 
 
 ## Topology

@@ -18,7 +18,8 @@ extern "C" {
  * @{
  */
 
-#define PHYOIP_DISCOP_DEFAULT_PORT (5532) ///< default port for the \ref grp_protocol_discop
+#define PHYOIP_DISCOP_DEFAULT_SRVPORT (5531) ///< default server port for the \ref grp_protocol_discop
+#define PHYOIP_DISCOP_DEFAULT_CLIPORT (5532) ///< default client port for the \ref grp_protocol_discop
 
 /*! @} */
 
